@@ -17,7 +17,7 @@ title: "Terry Zhou"
 <div class="post-grid">
   {% for post in site.posts %}
     {% if forloop.first %}
-      <a href="{{ post.url | relative_url }}" class="post-card post-card--featured">
+      <a href="{{ post.url | relative_url }}.html" class="post-card post-card--featured">
         <div class="post-card__body">
           <time class="post-card__date">{{ post.date | date: "%b %-d, %Y" }}</time>
           <h2 class="post-card__title">{{ post.title }}</h2>
@@ -36,12 +36,12 @@ title: "Terry Zhou"
           <span class="post-card__cta">Read &rarr;</span>
           <span class="post-card__views">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span data-views-count data-path="{{ post.url | relative_url }}" data-post="{{ post.title | escape }}">…</span>
+            <span data-views-count data-path="{{ post.url | relative_url }}.html" data-post="{{ post.title | escape }}">…</span>
           </span>
         </div>
       </a>
     {% else %}
-      <a href="{{ post.url | relative_url }}" class="post-card">
+      <a href="{{ post.url | relative_url }}.html" class="post-card">
         <time class="post-card__date">{{ post.date | date: "%b %-d, %Y" }}</time>
         <h2 class="post-card__title">{{ post.title }}</h2>
         <p class="post-card__excerpt">
@@ -56,7 +56,7 @@ title: "Terry Zhou"
         {% endif %}
         <span class="post-card__views">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span data-views-count data-path="{{ post.url | relative_url }}" data-post="{{ post.title | escape }}">…</span>
+          <span data-views-count data-path="{{ post.url | relative_url }}.html" data-post="{{ post.title | escape }}">…</span>
         </span>
       </a>
     {% endif %}

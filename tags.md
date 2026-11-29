@@ -18,7 +18,7 @@ permalink: /tags/
     <strong>{{ tag[0] }}</strong>
     <ul>
       {% for post in tag[1] %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+        <li><a href="{{ post.url | relative_url }}.html">{{ post.title }}</a></li>
       {% endfor %}
     </ul>
   </li>
