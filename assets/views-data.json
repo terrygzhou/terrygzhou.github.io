@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-01T01:15:01+00:00",
+    "generated_at": "2026-12-01T02:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 2,
         "agentops-per-tenant-agent-ops-boundary": 7,
@@ -13,7 +13,7 @@
         "executable-enterprise-architecture": 9,
         "from-a-security-incident-to-reconsidering-enterprise-agent-boundaries": 3,
         "from-an-oom-incident-to-assess-agentic-system-resilience": 1,
-        "from-one-agent-to-a-company-of-agents": 26,
+        "from-one-agent-to-a-company-of-agents": 27,
         "hello-world": 1,
         "impossible-triangle-of-llms": 13,
         "intelligence-is-a-system-not-a-model": 2,
