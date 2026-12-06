@@ -63,6 +63,41 @@ if [ "$remote" = "$(cat "$tmp")" ]; then
   echo "views refresh: $(date -u +'%Y-%m-%dT%H:%M:%SZ') unchanged on remote, no commit"
   exit 0
 fi
+
+# 4b. Monotonic-publish gate (added 2026-12-06): an all-time counter must
+#     never shrink. When Matomo's delete_logs retention purge ran weekly
+#     (Nov 10–Dec 1, 30-day window) it silently deleted raw history and the
+#     published total collapsed 924→279 over four weeks before anyone
+#     noticed. If the generated total drops >5% vs what is published, refuse
+#     to commit, log GATE ERROR and exit 1 — badges stay frozen at the last
+#     good totals instead of being rewritten with lost data. Investigate
+#     (Matomo retention? raw-data loss?) before overriding; one-off escape
+#     hatch for legitimate decreases (post deletions):
+#       touch .views-gate-allow-decrease   # then remove the file after
+if [ ! -f "$BLOG/.views-gate-allow-decrease" ]; then
+  remote_f="$(mktemp "${OUT}.remote.XXXXXX")"
+  printf '%s' "$remote" > "$remote_f"
+  verdict="$(python3 - "$tmp" "$remote_f" <<'PY'
+import json, sys
+new = json.load(open(sys.argv[1])).get("views", {})
+try:
+    old = json.load(open(sys.argv[2])).get("views", {})
+except Exception:
+    old = {}
+tn, to = sum(new.values()), sum(old.values())
+print(f"DROP {to}->{tn}" if to > 0 and tn < to * 0.95 else f"OK {to}->{tn}")
+PY
+)" || { rm -f "$tmp" "$remote_f"; echo "views refresh: gate check crashed, aborting" >&2; exit 1; }
+  rm -f "$remote_f"
+  case "$verdict" in
+    OK*) ;;
+    *)
+      rm -f "$tmp"
+      echo "views refresh: $(date -u +'%Y-%m-%dT%H:%M:%SZ') GATE ERROR: total dropped >5% ($verdict) vs published — NOT publishing. Upstream raw data was likely lost (check Matomo delete_logs retention; SELECT MIN(server_time) FROM log_link_visit_action WHERE idaction_url>0). After investigation, override once with: touch .views-gate-allow-decrease" >&2
+      exit 1
+      ;;
+  esac
+fi
 mv "$tmp" "$OUT"
 
 # 5. Commit + push (git auth via gh credential helper, non-interactive).
