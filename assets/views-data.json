@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-06T18:15:01+00:00",
+    "generated_at": "2026-12-06T19:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 14,
         "agentops-per-tenant-agent-ops-boundary": 9,
@@ -22,7 +22,7 @@
         "managing-context-overflow-ai-coding-agents": 62,
         "new-challenges-in-agentic-resilience": 11,
         "observability-architecture-for-agents": 44,
-        "plantuml-archimate-agent-diagrams": 19,
+        "plantuml-archimate-agent-diagrams": 20,
         "private-ai-must-be-in-your-ai-strategy": 42,
         "switching-from-vllm-to-sglang": 1,
         "testing-vs-evaluation-for-ai-agents": 1,
