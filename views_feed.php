@@ -36,6 +36,18 @@
 //   total. As Matomo's raw counts grow past the Umami archive value, each
 //   offset decays to 0 on its own — no further action required.
 //
+// Matomo retention-purge gap (rebuild 2026-12-06):
+//   Matomo's built-in "delete old data" (option delete_logs_enable, 30-day
+//   retention) ran weekly on 2026-11-10/17/24 and 2026-12-01 (Tue 00:00 UTC)
+//   and purged raw tracking rows older than 30 days, so the all-time counter
+//   silently lost every pre-purge view (raw floor became 2026-11-01). The
+//   purge is now DISABLED (delete_logs_enable=0). views_offsets.json was
+//   rebuilt as: umami_gap + max(0, last_good_snapshot − raw_current), where
+//   the snapshot is the 2026-11-09 views-data.json (git 2ee5f3b, total 924)
+//   — the last state before the first purge. If retention purging is ever
+//   re-enabled, recompute the offsets the same way against a fresh
+//   last-good snapshot taken before the next purge runs.
+//
 // Slug resolution (rename-proof, matches on the stable URL path):
 //   site 1 eywalink  →  eywalink.org[/en|/zh]/blog/<slug>/
 //   site 2 mirror    →  terrygzhou.github.io/YYYY/MM/DD/<slug>.html
