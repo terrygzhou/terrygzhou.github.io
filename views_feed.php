@@ -41,12 +41,16 @@
 //   retention) ran weekly on 2026-11-10/17/24 and 2026-12-01 (Tue 00:00 UTC)
 //   and purged raw tracking rows older than 30 days, so the all-time counter
 //   silently lost every pre-purge view (raw floor became 2026-11-01). The
-//   purge is now DISABLED (delete_logs_enable=0). views_offsets.json was
+//   purge was disabled on 2026-12-06 and re-enabled the same day with
+//   delete_logs_older_than=1830 (5+ years): the raw floor (2026-11-01) sits
+//   ~4.5 years inside that window, so these offsets stay valid for years.
+//   views_offsets.json was
 //   rebuilt as: umami_gap + max(0, last_good_snapshot − raw_current), where
 //   the snapshot is the 2026-11-09 views-data.json (git 2ee5f3b, total 924)
 //   — the last state before the first purge. If retention purging is ever
 //   re-enabled, recompute the offsets the same way against a fresh
-//   last-good snapshot taken before the next purge runs.
+//   last-good snapshot before the next purge runs. If the retention window
+//   is ever shortened below the raw data's age, recompute the offsets.
 //
 // Slug resolution (rename-proof, matches on the stable URL path):
 //   site 1 eywalink  →  eywalink.org[/en|/zh]/blog/<slug>/
