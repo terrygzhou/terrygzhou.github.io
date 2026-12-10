@@ -12,9 +12,9 @@ tags:
   - mem0
   - self-hosted
   - eywalink
-description: "Six million vectors, 75k distilled facts, and a 2,200-character profile file — three memory layers, one convention, running fully self-hosted. Here is the architecture behind EyWALink's Self-Improving Ontology: what the research predicted, what broke in production, and what is on the watchlist."
+description: "Six million vectors, 75k distilled facts, a 2,200-character profile — the four memory layers behind EyWALink's self-hosted agent stack, and what broke."
 ---
-Two people type the same prompt into the same model and get different answers. The model is identical; the agents are same but the memory is not. Each agent carries a memory of its user — conventions, decisions, history — and that state is what the model reasons over. That state is agent memory, not model knowledge. An LLM's knowledge is parametric — frozen in weights, identical for everyone. Agent memory runs the other way: external, mutable, per-user. The model is the processor; memory is the state.
+Two agents take the same prompt through the same model and get different answers. The model is identical; the memory is not. Each agent carries a memory of its user — conventions, decisions, history — and that state is what the model reasons over. That state is agent memory, not model knowledge. An LLM's knowledge is parametric — frozen in weights, identical for everyone. Agent memory runs the other way: external, mutable, per-user. The model is the processor; memory is the state.
 
 In an agentic process, memory runs as a loop, not a lookup. Each step retrieves — profile, mid-term facts, deep history on demand — the agent acts, and the outcome writes back. Recall shapes context, context shapes action, action produces memory. This is why "same model, same prompt" is not a fair comparison — the reasoning runs on the memory behind the words. It is also why memory is the most personal data an agent holds: everything it knows about you, in one place.
 
@@ -30,7 +30,7 @@ Our Agents' memory architecture - Four layers, each with its own store and read 
 | Short-term       | Context window + markdown layer + state.db | Markdown files (SOUL.md, prompts, agents, skills) + SQLite session store with FTS | Persona, conventions, procedures, live turns     | Injected at session start; skill_view; session_search |
 | Standing profile | USER.md + MEMORY.md                        | Plain files, 2.2k-char budget                                                     | Who the user is, conventions, environment        | Injected into every prompt                            |
 | Mid-term         | mem0 (Qdrant)                              | mem0 OSS + all-minilm:33m embeddings via Ollama                                   | ~75k atomic facts distilled from sessions        | mem0_search over MCP                                  |
-| Long-term        | digital-twins_kb (Qdrant) + Neo4j          | ~6M points, BGE-small-en-v1.5 384-dim, 17.9k graph nodes                          | Everything: sessions, notes, email, docs, photos | kb_search; session-first, then KB                     |
+| Long-term        | digital-twins_kb (Qdrant) + Neo4j          | ~6M points, BGE-small-en-v1.5 384-dim, 17.9k source items                         | Everything: sessions, notes, email, docs, photos | kb_search; session-first, then KB                     |
 
 ### Short-term — working memory
 
