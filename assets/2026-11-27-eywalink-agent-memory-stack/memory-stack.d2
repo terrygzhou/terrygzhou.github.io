@@ -1,0 +1,118 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+# ① Short-term: working + session + markdown memory
+short: {
+  label: "① SHORT-TERM · working + session + markdown memory"
+  style: { fill: "#e8f0fe"; stroke: "#4285f4"; border-radius: 12; font-size: 15; bold: true }
+
+  ctx: {
+    label: "LLM context window\nsystem prompt · tools · live turns\nthe model's only real 'now'\noverflow → compaction / handoff"
+    style: { fill: "#ffffff" }
+  }
+  md: {
+    label: "Markdown layer → injected into ctx\nSOUL.md · CLAUDE.md / AGENTS.md\nagent definitions · skills\npersona · conventions · procedures"
+    shape: document
+    style: { fill: "#ffffff" }
+  }
+  sdb: {
+    label: "Hermes state.db (SQLite)\n443k messages · FTS index\n→ session_search tool"
+    shape: cylinder
+    style: { fill: "#ffffff" }
+  }
+
+  md -> ctx: { label: "injected every session" }
+  ctx -> sdb: { label: "every turn persisted" }
+}
+
+# ② Standing profile: L1 memory
+standing: {
+  label: "② STANDING PROFILE · profile memory (L1)"
+  style: { fill: "#e6f4ea"; stroke: "#34a853"; border-radius: 12; font-size: 15; bold: true }
+
+  files: {
+    label: "USER.md + MEMORY.md\n~/.hermes/memories · 2.2k char budget\ninjected into EVERY prompt\nmemory tool: add · patch · remove"
+    shape: document
+    style: { fill: "#ffffff" }
+  }
+  cons: {
+    label: "memory-consolidation skill\nfires at 80% budget\nprune · merge · shorten"
+    style: { fill: "#ffffff" }
+  }
+
+  files -> cons: { label: "budget guard" }
+}
+
+# ③ Mid-term: mem0
+mid: {
+  label: "③ MID-TERM · mem0 OSS (days–weeks) — read via mem0_search"
+  style: { fill: "#fef7e0"; stroke: "#f9ab00"; border-radius: 12; font-size: 15; bold: true }
+
+  mtools: {
+    label: "mem0 MCP tools\nsearch · add · update · delete\nshared by Hermes·codex·pi·dsh"
+    style: { fill: "#ffffff" }
+  }
+  acap: {
+    label: "Auto-capture runs\nnightly distill of sessions\n→ atomic memories (infer)"
+    style: { fill: "#ffffff" }
+  }
+  mq: {
+    label: "Qdrant :6333 · mem0_terry\n~75k points\nembed: Ollama all-minilm:33m :11435"
+    shape: cylinder
+    style: { fill: "#ffffff" }
+  }
+
+  mtools -> mq: { label: "read / write" }
+  acap -> mq: { label: "facts" }
+}
+
+# ④ Long-term: digital-twins personal KB
+long: {
+  label: "④ LONG-TERM · digital-twins personal KB (final layer) — deep recall via kb_search"
+  style: { fill: "#fce8e6"; stroke: "#ea4335"; border-radius: 12; font-size: 15; bold: true }
+
+  dtmcp: {
+    label: "DT MCP :8770 (dt-kb wrapper)\nkb_search · kb_ingest · kb_health\ncaveat: embed-bridge :3003 hash-based\n→ direct Qdrant w/ real BGE-small"
+    style: { fill: "#ffffff" }
+  }
+  chans: {
+    label: "11 ingest channels\nhermes·pi·dsh·codex sessions\nnotes·fs·email·github·photos·video"
+    style: { fill: "#ffffff" }
+  }
+  orch: {
+    label: "Orchestrator pipeline\nchunk 500/50 → embed\nBAAI/bge-small-en-v1.5 384-dim\n→ uuid5 ids → upsert → reconcile"
+    style: { fill: "#ffffff" }
+  }
+  pkb: {
+    label: "Qdrant :6333 · personal_kb\n6.0M points · cosine\nsessions·email·notes·docs·chat\n+ 32k mem0-sourced facts"
+    shape: cylinder
+    style: { fill: "#ffffff" }
+  }
+  neo: {
+    label: "Neo4j :7687 graph\n17.9k SourceItem nodes\nentities · relations\n(hybrid association search)"
+    shape: cylinder
+    style: { fill: "#ffffff" }
+  }
+
+  chans -> orch: { label: "raw items" }
+  orch -> pkb: { label: "vectors" }
+  orch -> neo: { label: "entities" }
+  dtmcp -> pkb: { label: "query" }
+}
+
+# Write paths (short → long)
+short -> standing: { label: "memory tool\nwrites standing facts" }
+short -> mid: { label: "mem0_add · auto-capture" }
+short -> long: { label: "sessions channel ingest" }
+mid -> long: { label: "32k mem0 facts ingested" }
+
+# Retrieval loop (long → short)
+long -> short: {
+  label: "retrieval loop: injection · mem0_search · kb_search · skill_view"
+  style: { stroke: "#5f6368"; stroke-dash: 6; opacity: 0.7; font-size: 13 }
+}
