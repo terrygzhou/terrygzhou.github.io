@@ -1,5 +1,6 @@
 ---
 layout: post
+permalink: /2026-11-27/eywalink-agent-memory-stack
 title: Agent memory is a stack, not a database
 date: 2026-11-27
 tags:
