@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-10T05:15:01+00:00",
+    "generated_at": "2026-12-10T06:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 14,
         "agentops-per-tenant-agent-ops-boundary": 9,
@@ -20,7 +20,7 @@
         "manage-your-agents-in-enterprise": 55,
         "managing-context-in-vibe-coding": 20,
         "managing-context-overflow-ai-coding-agents": 62,
-        "new-challenges-in-agentic-resilience": 12,
+        "new-challenges-in-agentic-resilience": 13,
         "observability-architecture-for-agents": 44,
         "plantuml-archimate-agent-diagrams": 20,
         "private-ai-must-be-in-your-ai-strategy": 42,
