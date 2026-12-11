@@ -14,9 +14,9 @@ tags:
   - eywalink
 description: "Six million vectors, 75k distilled facts, a 2,200-character profile — the four memory layers behind EyWALink's self-hosted agent stack, and what broke."
 ---
-Two agents take the same prompt through the same model and get different answers. The model is identical; the memory is not. Each agent carries a memory of its user — conventions, decisions, history — and that state is what the model reasons over. That state is agent memory, not model knowledge. An LLM's knowledge is parametric — frozen in weights, identical for everyone. Agent memory runs the other way: external, mutable, per-user. The model is the processor; memory is the state.
+Two people take the same prompt through the same model and get different answers. The model is identical; the agent is same; the memory is not. Each agent carries a memory of its user — conventions, decisions, history — and that state is what the model reasons over. That state is agent memory, not model knowledge (https://terrygzhou.github.io/2026-10-21/intelligence-is-a-system-not-a-model.html). An LLM's knowledge is parametric — frozen in weights, identical for everyone. Agent memory runs the other way: external, mutable, per-user. The model is the processor; memory is the state.
 
-In an agentic process, memory runs as a loop, not a lookup. Each step retrieves — profile, mid-term facts, deep history on demand — the agent acts, and the outcome writes back. Recall shapes context, context shapes action, action produces memory. This is why "same model, same prompt" is not a fair comparison — the reasoning runs on the memory behind the words. It is also why memory is the most personal data an agent holds: everything it knows about you, in one place.
+In an agentic process, memory runs as a **loop**, not a **lookup**. Each step retrieves — profile, mid-term facts, deep history on demand — the agent acts, and the outcome writes back. Recall shapes context, context shapes action, action produces memory. This is why "same model, same prompt" is not a fair comparison — the reasoning runs on the memory behind the words. It is also why memory is the most personal data an agent holds: everything it knows about you, in one place.
 
 EyWALink agents remember across 6 million vectors, ~75K distilled facts, and 2,200 characters of standing profile. That is not one memory system — it is a compounding stack. Below is the architecture that shipped, what broke along the way, and where it goes next.
 
@@ -32,6 +32,8 @@ Our Agents' memory architecture - Four layers, each with its own store and read 
 | Mid-term         | mem0 (Qdrant)                              | mem0 OSS + all-minilm:33m embeddings via Ollama                                   | ~75k atomic facts distilled from sessions        | mem0_search over MCP                                  |
 | Long-term        | digital-twins_kb (Qdrant) + Neo4j          | ~6M points, BGE-small-en-v1.5 384-dim, 17.9k source items                         | Everything: sessions, notes, email, docs, photos | kb_search; session-first, then KB                     |
 
+![EyWALink agent memory stack: six harness agents — Hermes, Pi, Codex, DSH, OpenCode and Claude — each keeps a private short-term memory (context window, markdown layer, state.db) and standing profile, then shares a common mid-term mem0 layer and a long-term digital-twins knowledge base; distilled facts flush downward and deep recall loops back up](/assets/2026-11-27-eywalink-agent-memory-stack/memory-stack-agents.png)
+[`memory-stack-agents.html`](/assets/2026-11-27-eywalink-agent-memory-stack/memory-stack-agents.html) — diagram source
 ### Short-term — working memory
 
 The markdown layer is part of the short-term band, not a separate one. Everything it holds is injected into the context window — at session start for SOUL.md and the instruction files, on demand for skills. That is working memory in the literal sense. It is also what makes an agent *this* agent rather than a generic model with a database:
@@ -58,8 +60,6 @@ Between the profile and the full archive sits mem0: ~75k atomic facts distilled 
 Everything else lives in the final layer: ~6M points in Qdrant (BAAI/bge-small-en-v1.5, 384-dim) plus a Neo4j graph of 17.9k source items with entities and relations. Eleven ingestion channels — sessions, notes, filesystem, email, GitHub, photos, video — feed an orchestrator. It chunks at ~500 tokens with 50-token overlap, embeds in-process on CPU, and upserts with deterministic uuid5 IDs, then reconciles renames and deletes. Peak ingestion: ~13k points a day. A flush bridge pushes distilled mem0 facts into the KB with content-hash dedup — 32k of the 6M points are mem0-sourced. Deep recall is one kb_search away: session-first, then KB.
 The [how I built the digital twin that scales](https://terrygzhou.github.io/2026-08-21/digital-twin-that-scales.html) post covers the four-phase journey — single Qdrant source of truth, adaptive Mem0 layer, custom GraphRAG — that produced it.
 
-![The agent memory stack: four bands from short-term working memory with its markdown layer, through standing profile and mem0 mid-term, to the digital-twins long-term KB — write paths down, retrieval loop back up](/assets/2026-11-27-eywalink-agent-memory-stack/memory-stack.png)
-[`memory-stack.d2`](/assets/2026-11-27-eywalink-agent-memory-stack/memory-stack.d2)
 
 The design rule: **retrieval follows the stack.** Short-term arrives by injection. Standing facts are free. Mid-term is one MCP call. Deep history is a scored query across 6M points with a graph pass for association. No layer does another layer's job.
 
@@ -82,24 +82,6 @@ The digital-twins KB is a fine-tuning exercise that does not touch weights. Four
 4. **Corpus hygiene beats model upgrades.** Mojibake PDF chunks, near-duplicate documents, and 4.48M untagged legacy points invisible to search until an owner-tag backfill: none of that is fixed by a better embedder. Unglamorous payload-schema work — indexing the right fields, backfilling tags — moved recall more than any model swap.
 
 ---
-
-## What broke and what held
-
-**Held.**
-
-- **Layering under load.** A 194-sub-agent ingestion run that OOM'd the box — documented in the [agentic resilience post-mortem](https://terrygzhou.github.io/2026-11-17/new-challenges-in-agentic-resilience) — proved the bounding principle: memory workloads are spiky, and the fix is bounds and checkpoints, not forecasting.
-- **Idempotent ingestion.** Deterministic IDs plus reconcile meant re-running channels after incidents produced clean state, not duplicates.
-- **Local everything.** CPU embeddings, Qdrant and Neo4j on one box, nightly distillation on a local model. No token bill for memory, no data egress.
-
-**Broke — and the costs.**
-
-- **Silent degradation.** When the embedding backend went down, a hash-based fallback kept "working" — returning token-overlap noise instead of failing. A fallback that degrades silently is worse than an outage.
-- **Schema drift.** A wrapper that renamed one query argument broke semantic search in a way that looked like a retrieval-quality problem, not a plumbing problem.
-- **Index blind spots.** Only two payload fields are keyword-indexed; date-range queries scan the collection. Untagged legacy points were invisible to search until backfilled.
-- **Single-box scale.** ~6M points on one Qdrant instance is fine today. It is a replication and sharding decision waiting to happen.
-
----
-
 ## On the watchlist
 
 - **Temporal reasoning.** LongMemEval shows simple designs fail time-aware questions; time-aware indexing and query expansion recovered 7–11% temporal recall. The KB has timestamps but no time-aware index yet.
@@ -110,11 +92,9 @@ The digital-twins KB is a fine-tuning exercise that does not touch weights. Four
 
 ---
 
-## Why this matters
+## Why the private memory matters
 
 When an agent's memory lives in a vendor's cloud, its understanding of you is somebody else's asset. Every component of this stack — the profile files, mem0, Qdrant, Neo4j, local embeddings — is open source and runs on one box. Your data stays yours; your memory costs scale with compute, not tokens. That is the bet behind EyWALink's Self-Improving Ontology: compounding knowledge as a private, self-hosted asset, not a subscription.
-
-Let's talk. Where does your agent's memory live today — and who else can read it?
 
 ---
 

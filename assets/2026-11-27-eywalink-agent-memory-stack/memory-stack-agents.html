@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent memory stack — shared across harnesses</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* eywalink LIGHT variant (derived 2026-12-10 from the saved dark profile;
+         emerald darkened to #047857 so the accent clears 4.5:1 on light paper) */
+      --c-paper:       #F7F6F2;
+      --c-paper-2:     #EDECE6;
+      --c-ink:         #1E293B;
+      --c-accent:      #047857;
+      --c-link:        #0E7490;
+      --c-muted:       #475569;
+      --c-soft:        #5A6580;
+      --c-rule:        rgba(30, 41, 59, 0.14);
+      --c-accent-tint: rgba(4, 120, 87, 0.08);
+      --c-accent-fill: rgba(4, 120, 87, 0.05);
+      --font-ui:       'Inter', 'Space Grotesk', system-ui, sans-serif;
+      --font-name:     'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+      --font-title:    'Instrument Serif', Georgia, serif;
+    }
+    body {
+      font-family: var(--font-ui);
+      background: var(--c-paper);
+      color: var(--c-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--c-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Layer Stack · Diagram Design</p>
+    <h1>Agent memory stack — shared across harnesses</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="memstack-title memstack-desc">
+        <title id="memstack-title">Agent memory stack shared across harnesses</title>
+        <desc id="memstack-desc">Six harness agents — Hermes, Pi, Codex, DSH, OpenCode and Claude — each keep their own short-term memory and standing profile inside the private zone, then share a common mid-term mem0 layer and a long-term digital-twins knowledge base, with distilled facts flushed downward and deep recall looping back up.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#475569"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#047857"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0E7490"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F7F6F2"/>
+
+        <!-- ===== Title block ===== -->
+        <text x="60" y="62" fill="#475569" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.14em">EYWALINK · AGENT MEMORY STACK</text>
+        <text x="60" y="92" fill="#1E293B" font-size="28" font-family="'Instrument Serif', Georgia, serif">One shared memory, many harnesses</text>
+
+        <!-- ===== Arrows (drawn before boxes) ===== -->
+        <!-- Arrow 1: harness zone -> mid-term (mem0 read/write over MCP) -->
+        <line x1="520" y1="360" x2="520" y2="396" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <!-- Arrow 2: mid-term -> long-term (flush bridge) -->
+        <line x1="640" y1="480" x2="640" y2="536" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <!-- Arrow 3: harness zone -> long-term (kb_search), right-side elbow -->
+        <path d="M 1100 204 H 1148 Q 1156 204 1156 212 V 572 Q 1156 580 1148 580 H 1104" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <!-- Arrow 4: long-term -> harness zone (deep recall), left-side elbow, dashed -->
+        <path d="M 180 580 H 132 Q 124 580 124 572 V 212 Q 124 204 132 204 H 176" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels (masked, 8px gap from stroke) -->
+        <!-- Arrow 1 label: beside vertical segment x=520 -->
+        <rect x="528" y="368" width="78" height="14" rx="2" fill="#F7F6F2"/>
+        <text x="532" y="378" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.06em">MEM0 · MCP</text>
+        <!-- Arrow 2 label: beside vertical segment x=640 -->
+        <rect x="648" y="498" width="42" height="14" rx="2" fill="#F7F6F2"/>
+        <text x="652" y="508" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.06em">FLUSH</text>
+        <!-- Arrow 3 label: beside vertical segment x=1156 -->
+        <rect x="1164" y="380" width="70" height="14" rx="2" fill="#F7F6F2"/>
+        <text x="1168" y="390" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.06em">KB SEARCH</text>
+        <!-- Arrow 4 label: beside vertical segment x=124 -->
+        <rect x="60" y="380" width="56" height="14" rx="2" fill="#F7F6F2"/>
+        <text x="64" y="390" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.06em">RECALL</text>
+
+        <!-- ===== Harness agents zone (dashed boundary, private) ===== -->
+        <rect x="180" y="112" width="920" height="248" rx="8" fill="rgba(30,41,59,0.02)" stroke="#5A6580" stroke-width="1" stroke-dasharray="6,5"/>
+        <text x="204" y="138" fill="#475569" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.14em">HARNESS AGENTS</text>
+        <text x="204" y="156" fill="#5A6580" font-size="9" font-family="'Inter', sans-serif">each keeps its own short-term memory + standing profile — nothing in this zone is shared</text>
+
+        <!-- Chip 1: Hermes -->
+        <rect x="200" y="176" width="132" height="56" rx="6" fill="#FFFFFF" stroke="rgba(30,41,59,0.55)" stroke-width="1"/>
+        <text x="266" y="209" fill="#1E293B" font-size="13" font-weight="600" font-family="'Space Grotesk', sans-serif" text-anchor="middle">Hermes</text>
+        <!-- Chip 2: Pi -->
+        <rect x="348" y="176" width="132" height="56" rx="6" fill="#FFFFFF" stroke="rgba(30,41,59,0.55)" stroke-width="1"/>
+        <text x="414" y="209" fill="#1E293B" font-size="13" font-weight="600" font-family="'Space Grotesk', sans-serif" text-anchor="middle">Pi</text>
+        <!-- Chip 3: Codex -->
+        <rect x="496" y="176" width="132" height="56" rx="6" fill="#FFFFFF" stroke="rgba(30,41,59,0.55)" stroke-width="1"/>
+        <text x="562" y="209" fill="#1E293B" font-size="13" font-weight="600" font-family="'Space Grotesk', sans-serif" text-anchor="middle">Codex</text>
+        <!-- Chip 4: DSH -->
+        <rect x="644" y="176" width="132" height="56" rx="6" fill="#FFFFFF" stroke="rgba(30,41,59,0.55)" stroke-width="1"/>
+        <text x="710" y="209" fill="#1E293B" font-size="13" font-weight="600" font-family="'Space Grotesk', sans-serif" text-anchor="middle">DSH</text>
+        <!-- Chip 5: OpenCode -->
+        <rect x="792" y="176" width="132" height="56" rx="6" fill="#FFFFFF" stroke="rgba(30,41,59,0.55)" stroke-width="1"/>
+        <text x="858" y="209" fill="#1E293B" font-size="13" font-weight="600" font-family="'Space Grotesk', sans-serif" text-anchor="middle">OpenCode</text>
+        <!-- Chip 6: Claude -->
+        <rect x="940" y="176" width="132" height="56" rx="6" fill="#FFFFFF" stroke="rgba(30,41,59,0.55)" stroke-width="1"/>
+        <text x="1006" y="209" fill="#1E293B" font-size="13" font-weight="600" font-family="'Space Grotesk', sans-serif" text-anchor="middle">Claude</text>
+
+        <!-- ===== Short-term memory box (per agent, private) ===== -->
+        <rect x="200" y="252" width="872" height="88" rx="6" fill="rgba(30,41,59,0.05)" stroke="#475569" stroke-width="1"/>
+        <text x="224" y="280" fill="#1E293B" font-size="14" font-weight="600" font-family="'Space Grotesk', sans-serif">Short-term memory</text>
+        <rect x="376" y="268" width="58" height="14" rx="2" fill="none" stroke="#475569" stroke-width="0.8"/>
+        <text x="405" y="278" fill="#475569" font-size="7" font-family="'JetBrains Mono', monospace" letter-spacing="0.1em" text-anchor="middle">PRIVATE</text>
+        <text x="224" y="302" fill="#5A6580" font-size="8.5" font-family="'JetBrains Mono', monospace">context window · markdown layer (SOUL.md · prompts · skills) · state.db sessions</text>
+        <text x="224" y="318" fill="#5A6580" font-size="8.5" font-family="'JetBrains Mono', monospace">injected every session — never leaves the harness</text>
+
+        <!-- ===== Mid-term band (SHARED, accent focal) ===== -->
+        <rect x="180" y="400" width="920" height="80" rx="6" fill="#F7F6F2"/>
+        <rect x="180" y="400" width="920" height="80" rx="6" fill="rgba(4,120,87,0.08)" stroke="#047857" stroke-width="1.5"/>
+        <text x="204" y="430" fill="#1E293B" font-size="15" font-weight="600" font-family="'Space Grotesk', sans-serif">Mid-term</text>
+        <rect x="204" y="440" width="58" height="14" rx="2" fill="none" stroke="#047857" stroke-width="0.8"/>
+        <text x="233" y="450" fill="#047857" font-size="7" font-family="'JetBrains Mono', monospace" letter-spacing="0.1em" text-anchor="middle">SHARED</text>
+        <text x="1076" y="448" fill="#475569" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="end">mem0 · Qdrant · ~75k distilled facts · mem0_search</text>
+
+        <!-- ===== Long-term band (SHARED, accent focal) ===== -->
+        <rect x="180" y="540" width="920" height="80" rx="6" fill="#F7F6F2"/>
+        <rect x="180" y="540" width="920" height="80" rx="6" fill="rgba(4,120,87,0.08)" stroke="#047857" stroke-width="1.5"/>
+        <text x="204" y="570" fill="#1E293B" font-size="15" font-weight="600" font-family="'Space Grotesk', sans-serif">Long-term</text>
+        <rect x="204" y="580" width="58" height="14" rx="2" fill="none" stroke="#047857" stroke-width="0.8"/>
+        <text x="233" y="590" fill="#047857" font-size="7" font-family="'JetBrains Mono', monospace" letter-spacing="0.1em" text-anchor="middle">SHARED</text>
+        <text x="1076" y="588" fill="#475569" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="end">digital-twins KB · ~6M points + Neo4j · kb_search</text>
+
+        <!-- ===== Legend (horizontal bottom strip) ===== -->
+        <line x1="60" y1="656" x2="1220" y2="656" stroke="rgba(30,41,59,0.14)" stroke-width="0.8"/>
+        <text x="60" y="676" fill="#475569" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+        <!-- solid: read/write -->
+        <line x1="150" y1="673" x2="182" y2="673" stroke="#475569" stroke-width="1.5"/>
+        <text x="190" y="676" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace">read / write</text>
+        <!-- dashed: recall -->
+        <line x1="300" y1="673" x2="332" y2="673" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="340" y="676" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace">deep recall</text>
+        <!-- accent: shared layer -->
+        <rect x="450" y="667" width="14" height="12" rx="2" fill="rgba(4,120,87,0.08)" stroke="#047857" stroke-width="1.2"/>
+        <text x="472" y="676" fill="#5A6580" font-size="8" font-family="'JetBrains Mono', monospace">shared layer</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
