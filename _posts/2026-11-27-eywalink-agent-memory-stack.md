@@ -13,6 +13,7 @@ tags:
   - self-hosted
   - eywalink
 description: "Six million vectors, 75k distilled facts, a 2,200-character profile — the four memory layers behind EyWALink's self-hosted agent stack, and what broke."
+image: /assets/2026-11-27-eywalink-agent-memory-stack/memory-stack-agents.png
 ---
 
 Two people ask the same AI the same question and get different answers. The model didn't change. The memory did. Each agent carries its own memory of you — your conventions, your decisions, your history — and that's what it reasons over. That's the difference between agent memory and model knowledge, the theme of [Intelligence is a system, not a model](https://terrygzhou.github.io/2026-10-21/intelligence-is-a-system-not-a-model.html). A model's knowledge is parametric — baked in during training, frozen, identical for everyone. Agent memory runs the other way: external, changeable, personal to you. The model is the processor; memory is the state.
