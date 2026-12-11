@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-10T23:15:01+00:00",
+    "generated_at": "2026-12-11T00:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 14,
         "agentops-per-tenant-agent-ops-boundary": 9,
@@ -28,7 +28,7 @@
         "switching-from-vllm-to-sglang": 1,
         "testing-vs-evaluation-for-ai-agents": 1,
         "the-cost-of-running-an-ai-lab": 133,
-        "when-your-agent-says-done": 73,
+        "when-your-agent-says-done": 74,
         "why-i-build-my-local-ai": 41,
         "why-zero-lock-in-matters-for-enterprise-ai": 36
     }
