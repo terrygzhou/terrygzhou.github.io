@@ -1,7 +1,7 @@
 ---
 layout: post
 permalink: /2026-11-27/eywalink-agent-memory-stack
-title: Agent memory is a stack, not a database
+title: "The Agent That Remembers: Four Layers of Self-Hosted Memory"
 date: 2026-11-27
 tags:
   - ai-agents
