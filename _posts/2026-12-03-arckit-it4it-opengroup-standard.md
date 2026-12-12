@@ -14,6 +14,14 @@ tags:
 permalink: /2026-12-03/arckit-it4it-opengroup-standard
 ---
 
+<style>
+/* Left-align table text: overrides the Architect theme's td { text-align: center }. */
+.post-content table th,
+.post-content table td {
+  text-align: left;
+}
+</style>
+
 > **TL;DR**: Large enterprises are running technology simplification and AI transformation at the same time, and both fail the same way: they treat IT as projects to reshape instead of a business to reorganise. IT4IT v3.1 (Open Group) offers a different operating model: manage IT as product-based investment, where every application resolves to a Digital Product with an owner, a funding line, and a benefit trace. Below: the vocabulary shift from tool to product, a worked example rationalising a large application estate while running an AI transformation, where the ROI comes from, and how it compares to traditional transformation.
 
 ---
@@ -49,9 +57,9 @@ The value in one line: **one common language** across EA, PMO, product, and ITSM
 
 A tools review trips over the same vocabulary problem every time. **Tool**, **asset**, **product** are not synonyms, and treating them as such is how rationalisation reviews stall.
 
-![IT4IT concept map: business demand on top (line of business, business capability, consumer), the Digital Product supply hub in the middle (product, product owner, service offering, contract), governance below it (portfolio, policy, strategic objective, PBI) and the application estate at the bottom (tool, asset), with value streams as the operating model underneath. Blue elements are business and governance, green are product and supply](/assets/2026-12-11-arckit-it4it-concept-map/it4it-concept-map.svg)
+![IT4IT concept map: business demand on top (line of business, business capability, consumer), the Digital Product supply hub in the middle (product, product owner, service offering, contract), governance below it (portfolio, policy, strategic objective, PBI) and the application estate at the bottom (tool, asset), with value streams as the operating model underneath. Blue elements are business and governance, green are product and supply](/assets/2026-12-03-arckit-it4it-concept-map/it4it-concept-map.svg)
 
-*Map source: [`it4it-concept-map.puml`](/assets/2026-12-11-arckit-it4it-concept-map/it4it-concept-map.puml), rendered with PlantUML.*
+*Map source: [`it4it-concept-map.puml`](/assets/2026-12-03-arckit-it4it-concept-map/it4it-concept-map.puml), rendered with PlantUML.*
 
 A **Digital Product** is the IT4IT view: a bundle of Systems, Service Offerings, and Contracts that deliver value to a consumer. It is the only one of the three with an owner, a funding line, and a benefit trace — defined by the value it delivers, not the artefact it ships. One product can bundle several systems; a tool is usually the deployed form of a system, not the thing being managed.
 
