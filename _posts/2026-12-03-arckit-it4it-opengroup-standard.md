@@ -11,7 +11,7 @@ tags:
   - opengroup-s261
   - ai-agents
   - digital-transformation
-permalink: /2026-12-11/arckit-it4it-opengroup-standard
+permalink: /2026-12-03/arckit-it4it-opengroup-standard
 ---
 
 > **TL;DR**: Large enterprises are running technology simplification and AI transformation at the same time, and both fail the same way: they treat IT as projects to reshape instead of a business to reorganise. IT4IT v3.1 (Open Group) offers a different operating model: manage IT as product-based investment, where every application resolves to a Digital Product with an owner, a funding line, and a benefit trace. Below: the vocabulary shift from tool to product, a worked example rationalising a large application estate while running an AI transformation, where the ROI comes from, and how it compares to traditional transformation.
@@ -49,7 +49,7 @@ The value in one line: **one common language** across EA, PMO, product, and ITSM
 
 A tools review trips over the same vocabulary problem every time. **Tool**, **asset**, **product** are not synonyms, and treating them as such is how rationalisation reviews stall.
 
-![IT4IT concept map: business demand on top (line of business, business capability, consumer), the Digital Product supply hub in the middle (product, product owner, service offering, contract), governance below it (portfolio, policy, strategic objective, PBI) and the application estate at the bottom (tool, asset), with value streams as the operating model underneath. Blue elements are business and governance, green are product and supply.|642](/assets/2026-12-11-arckit-it4it-concept-map/it4it-concept-map.svg)
+![IT4IT concept map: business demand on top (line of business, business capability, consumer), the Digital Product supply hub in the middle (product, product owner, service offering, contract), governance below it (portfolio, policy, strategic objective, PBI) and the application estate at the bottom (tool, asset), with value streams as the operating model underneath. Blue elements are business and governance, green are product and supply](/assets/2026-12-11-arckit-it4it-concept-map/it4it-concept-map.svg)
 
 *Map source: [`it4it-concept-map.puml`](/assets/2026-12-11-arckit-it4it-concept-map/it4it-concept-map.puml), rendered with PlantUML.*
 
