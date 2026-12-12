@@ -1,0 +1,55 @@
+' IT4IT concept map — tool vs asset vs digital product vs capability vs portfolio vs PBI
+' Companion diagram to the blog draft: arckit-it4it-opengroup-standard
+' No clusters/packages: graphviz ranks nodes, not bands; real edges define the hierarchy.
+@startuml
+skinparam defaultFontSize 13
+skinparam ArrowColor #546e7a
+
+title IT4IT concept map — what gets decided, by what, for whom
+
+archimate #Strategy "Line of Business" as lob
+archimate #Strategy "Business Capability" as cap
+archimate #Strategy "Consumer" as con
+archimate #Strategy "Product Owner" as po
+archimate #Application "Digital Product" as dp
+archimate #Application "Service Offering" as soff
+archimate #Application "Contract" as ctr
+archimate #Strategy "Digital Product Portfolio" as port
+archimate #Strategy "Policy" as pol
+archimate #Strategy "Strategic Objective" as obj
+archimate #Strategy "Portfolio Backlog Item (PBI)" as pbi
+archimate #Application "Tool / System" as tool
+archimate #Application "Asset (register entry)" as asset
+archimate #Strategy "Value Streams" as vstr
+
+lob --> cap : holds
+cap ..> dp : enabled by
+con ..> soff : consumes
+po ..> dp : accountable for
+dp --> soff : provides
+dp --> ctr : bundles
+pol --> obj : shapes
+obj --> pbi : drives
+dp ..> pbi : funded by
+dp ..> port : managed in
+dp --> tool : bundles (system)
+tool --> asset : registered as
+asset -down[hidden]-> vstr
+
+note right of vstr
+  The seven value streams are the operating model
+  that runs everything above:
+  Evaluate, Strategy to Portfolio, Explore,
+  Publish, Consume, Deploy, Operate and Assure
+end note
+
+legend bottom
+<|color:#1565c0|>Blue (Strategy layer) = business, governance, operating model   <|color:#2e7d32|>Green (Application layer) = product, supply, and estate
+----
+Vocabulary: Tool = procurement view (what you bought) | Asset = register view (what exists) | Digital Product = IT4IT view (owner + funding + benefit trace)
+----
+"Should we keep tool X?" has no owner and no answer. "Which Digital Product does tool X serve — and is that product still delivering value?" has both.
+----
+Contract = the provider-consumer agreement binding the parties | Solid edge = structure or assignment | Dashed edge = realization, serving, or funding
+endlegend
+@enduml
