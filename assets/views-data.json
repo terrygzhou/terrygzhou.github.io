@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-15T16:15:01+00:00",
+    "generated_at": "2026-12-15T17:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 16,
         "agentops-per-tenant-agent-ops-boundary": 9,
@@ -12,7 +12,7 @@
         "codex-hooks-and-the-arckit-control-plane": 22,
         "digital-twin-that-scales": 81,
         "executable-enterprise-architecture": 28,
-        "eywalink-agent-memory-stack": 26,
+        "eywalink-agent-memory-stack": 27,
         "from-a-security-incident-to-reconsidering-enterprise-agent-boundaries": 48,
         "from-an-oom-incident-to-assess-agentic-system-resilience": 1,
         "from-one-agent-to-a-company-of-agents": 87,
