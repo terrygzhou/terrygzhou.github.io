@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-16T15:15:01+00:00",
+    "generated_at": "2026-12-16T16:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 16,
         "agentops-per-tenant-agent-ops-boundary": 9,
@@ -11,7 +11,7 @@
         "buy-or-build": 43,
         "codex-hooks-and-the-arckit-control-plane": 22,
         "digital-twin-that-scales": 81,
-        "executable-enterprise-architecture": 28,
+        "executable-enterprise-architecture": 29,
         "eywalink-agent-memory-stack": 27,
         "freefall-open-source-skydive-local-llm": 20,
         "from-a-security-incident-to-reconsidering-enterprise-agent-boundaries": 48,
