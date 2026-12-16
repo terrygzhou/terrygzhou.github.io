@@ -1,0 +1,153 @@
+<svg width="1216" height="492" viewBox="24 28 1216 492" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="freefall-loop-title freefall-loop-desc">
+        <title id="freefall-loop-title">The Freefall loop: stream, decide, plan, gate, execute</title>
+        <desc id="freefall-loop-desc">Architecture diagram of Terry's Freefall setup: voice and screen stream through a local decider, planner, safety gate, and executor on the MacBook Air M4, while planning inference is served by Qwen4-35B-A3B on the home RTX 5090 through LiteLLM over the tailnet, with fresh screen frames looping back into the stream.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Zones (drawn first) -->
+        <rect x="56" y="100" width="1168" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="64" y="104" width="168" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="148" y="113" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">MACBOOK AIR M4 · THE TERMINAL</text>
+
+        <rect x="432" y="288" width="464" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <rect x="440" y="292" width="156" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="518" y="301" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">POP-OS HOME LAB · THE BRAIN</text>
+
+        <!-- Arrows (before nodes) -->
+        <!-- Pipeline: Voice+Screen -> Decider -> Planner -> Safety Gate -> Executor -> Your Mac -->
+        <path d="M 232,160 L 270,160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M 416,160 L 454,160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M 624,160 L 662,160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M 824,160 L 870,160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M 1016,160 L 1054,160" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <!-- Loop back: Your Mac -> fresh frames -> Voice+Screen (top lane, dashed return) -->
+        <path d="M 1128,132 V 72 Q 1128,64 1120,64 H 48 Q 40,64 40,72 V 152 Q 40,160 48,160 H 79"
+              fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- LLM path: Planner -> LiteLLM (HTTP), LiteLLM -> GPU (route), dashed token returns -->
+        <path d="M 528,188 L 528,319" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 544,320 L 544,189" fill="none" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+        <path d="M 616,340 L 711,340" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 712,356 L 617,356" fill="none" stroke="#2e5aa8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+
+        <!-- Nodes: row 1 -->
+        <!-- N1 Voice + Screen (input) -->
+        <g>
+          <rect x="80" y="132" width="152" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="80" y="132" width="152" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+          <rect x="88" y="138" width="20" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+          <text x="98" y="147" fill="rgba(90,101,128,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">IN</text>
+          <text x="156" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Voice + Screen</text>
+          <text x="156" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">whisper:small · stream</text>
+        </g>
+
+        <!-- N2 Decider (backend) -->
+        <g>
+          <rect x="272" y="132" width="144" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="272" y="132" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect x="280" y="138" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+          <text x="292" y="147" fill="rgba(45,49,66,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ASK</text>
+          <text x="344" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Decider</text>
+          <text x="344" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">decider=local · yes/no</text>
+        </g>
+
+        <!-- N3 Planner (focal) -->
+        <g>
+          <rect x="456" y="132" width="168" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="456" y="132" width="168" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+          <rect x="464" y="138" width="30" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.40)" stroke-width="0.8"/>
+          <text x="479" y="147" fill="rgba(191,69,32,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLAN</text>
+          <text x="540" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Planner</text>
+          <text x="540" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1 command per line</text>
+        </g>
+
+        <!-- N4 Safety Gate (security boundary) -->
+        <g>
+          <rect x="664" y="132" width="168" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="664" y="132" width="168" height="56" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+          <rect x="672" y="138" width="30" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.40)" stroke-width="0.8"/>
+          <text x="687" y="147" fill="rgba(191,69,32,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+          <text x="748" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Safety Gate</text>
+          <text x="748" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">risky → human click</text>
+        </g>
+
+        <!-- N5 Executor (backend) -->
+        <g>
+          <rect x="872" y="132" width="144" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="872" y="132" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect x="880" y="138" width="20" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+          <text x="890" y="147" fill="rgba(45,49,66,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DO</text>
+          <text x="944" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Executor</text>
+          <text x="944" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Accessibility API</text>
+        </g>
+
+        <!-- N6 Your Mac (backend) -->
+        <g>
+          <rect x="1056" y="132" width="144" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="1056" y="132" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect x="1064" y="138" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+          <text x="1076" y="147" fill="rgba(45,49,66,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MAC</text>
+          <text x="1128" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your Mac</text>
+          <text x="1128" y="178" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">real input · Safari</text>
+        </g>
+
+        <!-- Nodes: row 2 (home lab) -->
+        <!-- LiteLLM Proxy -->
+        <g>
+          <rect x="456" y="320" width="160" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="456" y="320" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect x="464" y="326" width="34" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+          <text x="481" y="335" fill="rgba(45,49,66,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROXY</text>
+          <text x="536" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LiteLLM Proxy</text>
+          <text x="536" y="366" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">pop-os:4001 · tailnet</text>
+        </g>
+
+        <!-- RTX 5090 -->
+        <g>
+          <rect x="712" y="320" width="160" height="56" rx="6" fill="#f5f5f5"/>
+          <rect x="712" y="320" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <rect x="720" y="326" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+          <text x="732" y="335" fill="rgba(45,49,66,0.80)" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GPU</text>
+          <text x="792" y="350" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RTX 5090</text>
+          <text x="792" y="366" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">qwen4-35b-a3b · NVFP4</text>
+        </g>
+
+        <!-- Arrow labels (masks in open canvas) -->
+        <rect x="552" y="44" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="584" y="53" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FRESH FRAMES</text>
+
+        <rect x="478" y="244" width="42" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="499" y="253" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTP /V1</text>
+
+        <rect x="630" y="320" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="664" y="329" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">QWEN4-35B-A3B</text>
+
+        <!-- Annotation callouts -->
+        <text x="80" y="258" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif">Esc twice kills everything — the mouse wins every argument.</text>
+        <text x="432" y="440" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif">742 requests in 48 h — no subscription, no per-token bill.</text>
+
+        <!-- Legend strip -->
+        <line x1="56" y1="476" x2="1224" y2="476" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="56" y="500" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+
+        <rect x="140" y="492" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="164" y="501" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">FOCAL</text>
+
+        <rect x="240" y="492" width="16" height="12" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="264" y="501" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SAFETY BOUNDARY</text>
+
+        <rect x="400" y="492" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="424" y="501" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">HUMAN INPUT</text>
+
+        <line x1="540" y1="498" x2="576" y2="498" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="584" y="501" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">HTTP OVER TAILNET</text>
+
+        <line x1="720" y1="498" x2="756" y2="498" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="764" y="501" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">FEEDBACK / RETURN</text>
+      </svg>
