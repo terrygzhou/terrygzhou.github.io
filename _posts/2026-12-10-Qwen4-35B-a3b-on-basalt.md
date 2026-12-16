@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Qwen4-35B-A3B on Basalt"
+title: Qwen4-35B-A3B on Basalt
 date: 2026-12-10
 tags:
   - local-llm
@@ -14,7 +14,7 @@ tags:
   - performance
   - technology-selection
 description: "How one RTX 5090 went from a dense 27B at ~460 tok/s to a 35B MoE at ~1.1k tok/s with a 2.1M-token pool — and the habit that survives the churn: an open mind."
-summary: "Three models in under a month on one 32 GB card: Qwen3.8-27B on SGLang, Inkling 2 Mini on vLLM, Qwen4-35B-A3B on Basalt. Twice, a better model lost to the serving stack — with decisions this cheap, the only safe habit is an open mind."
+summary: "Three models in under a month on one 32 GB card: Qwen3.8-27B on SGLang, Inkling 2 Mini on Basalt, Qwen4-35B-A3B on Basalt. Twice, a better model lost to the serving stack — with decisions this cheap, the only safe habit is an open mind."
 permalink: /2026-12-10/qwen4-35b-a3b-on-basalt
 ---
 
@@ -24,7 +24,7 @@ In June I wrote about the [Impossible Triangle](https://terrygzhou.github.io/202
 
 I changed the models not because the old model stopped working. Both times a better model shipped, and both times the bottleneck was the serving stack, not the model. The numbers below are the only part that survived my arguments with myself.
 
-The journey: Qwen3.8-27B on SGLang for about four months → Inkling 2 Mini on vLLM for two weeks (smarter, but a lower context ceiling) → Qwen4-35B-A3B on Basalt, where everything finally fit.
+The journey: Qwen3.8-27B on SGLang for about four months → Inkling 2 Mini on Basalt for two weeks (smarter, but a lower context ceiling) → Qwen4-35B-A3B on Basalt, where everything finally fit.
 
 ## The constraint that shaped everything
 
@@ -54,7 +54,7 @@ Thinking Machines Lab released Inkling 2 Mini in late November: a looped transfo
 
 The launch table beat Qwen3.8-27B on exactly the work I cared about: DeepSWE 48.2 vs 42.2, BrowseComp 79.0 vs 61.6, MCP Atlas 82.7 vs 77.3. It lost on Terminal-Bench 2.1 (71.6 vs 73.0) — I kept that receipt too. My call: swap it in for agentic, coding, and search work. It ran about two weeks.
 
-Then the serving reality hit. On TML's day-0 vLLM image I dialed it to 64K per request across 4 sequences — half the per-request context of Qwen3.8's validated 128K on the same card. The native 1M context is not servable on one 32 GB card, full stop: repeated reads through the same weights make decode bandwidth-hungry.
+Then the serving reality hit. On TML's day-0 Basalt image I dialed it to 64K per request across 4 sequences — half the per-request context of Qwen3.8's validated 128K on the same card. The native 1M context is not servable on one 32 GB card, full stop: repeated reads through the same weights make decode bandwidth-hungry.
 
 I also tried staging it on Basalt, but 0.6.0 refused the pack outright (an experts_gate_up failure, issue #859), so the RAM-tiered variant stayed a draft.
 
@@ -84,13 +84,13 @@ Honest caveats, because AA publishes them too. Qwen4 is "notably slow per task a
 
 ## What actually changed
 
-| | Qwen3.8-27B / SGLang | Inkling 2 Mini / vLLM | Qwen4-35B-A3B / Basalt |
-|---|---|---|---|
-| Native context | 262k | 1M | 1M |
-| Served context per request | 128k | 64k | 512k |
-| KV pool | ~250k | ~215k ceiling (FP8) | 2.1M shared |
-| Concurrent requests | 4-6 | 4 | 24 |
-| Aggregated throughput | ~460 tok/s | not measured | ~1.1k tok/s @ 8 conc |
+|                            | Qwen3.8-27B / SGLang | Inkling 2 Mini / Basalt | Qwen4-35B-A3B / Basalt |
+| -------------------------- | -------------------- | ----------------------- | ---------------------- |
+| Native context             | 262k                 | 1M                      | 1M                     |
+| Served context per request | 128k                 | 64k                     | 512k                   |
+| KV pool                    | ~250k                | ~215k ceiling (FP8)     | 2.1M shared            |
+| Concurrent requests        | 4                    | 4-6                     | 24                     |
+| Aggregated throughput      | ~460 tok/s           | ~464 tok/s             | ~1.1k tok/s            |
 
 The per-request context number is the one I did not expect: the smarter model gave me less context. The fix was not a smarter model. It was an architecture whose cache footprint and expert placement fit the card.
 
