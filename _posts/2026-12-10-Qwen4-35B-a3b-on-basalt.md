@@ -76,6 +76,10 @@ My stack: a basalt-qwen4 container on port 8082 behind LiteLLM — int8 KV, 512k
 
 After the December 6 cutover I measured: a 2.1M-token shared pool, up to 24 concurrent requests, ~1.1k tok/s aggregated at 8 concurrent. The December 10 upgrade to Basalt v0.7.2 cut over in ~75 seconds; single-stream decode now runs 360-550 tok/s. The GPU sits at ~30.5 of 32 GiB.
 
+## Phase 4: the drafter model that soar
+
+The draft model changed too. Basalt's default drafter is MTP; on December 16 I swapped it for dflash2, which the current converter packs as Q8_0 rather than the raw BF16 build, keeping the on-device drafter at ~358 MiB. Decode is where it paid: single-stream rose from 314-431 tok/s to 495-504 tok/s context-matched (+22-35%), and the best run I have logged on this card is 504.2 tok/s. Quality held flat — draft acceptance 64-67% and mean draft length 2.4-2.5, indistinguishable from the MTP era — and the RAM-tiered experts never moved. It was the cheapest lever in this post: one file swap, with a rollback in seconds.
+
 ![Grafana dashboard: qwen4-35b-a3b inference engine on Basalt — ~1k tok/s generation throughput, 8 requests in flight, 33% slot occupancy, 60% draft accept rate, 95% GPU utilization](/assets/2026-12-10-Qwen4-35B-a3b-on-basalt/basalt-qwen4-35b-a3b.png)
 
 Intelligence, sourced. Artificial Analysis scores Qwen4-35B-A3B at 25 on their Intelligence Index — the top score among open-weights models under 150B — against 13 and 11 for AA's hosted Inkling endpoints. Index versions drift: TML's launch table put Inkling 2 Mini and Qwen3.8-27B both at 20.1 on v5.0. The cleanest progression is DeepSWE: 42.2 → 48.2 → 61.8 across the three models.
@@ -90,7 +94,7 @@ Honest caveats, because AA publishes them too. Qwen4 is "notably slow per task a
 | Served context per request | 128k                 | 64k                     | 512k                   |
 | KV pool                    | ~250k                | ~215k ceiling (FP8)     | 2.1M shared            |
 | Concurrent requests        | 4                    | 4-6                     | 24                     |
-| Aggregated throughput      | ~460 tok/s           | ~464 tok/s             | ~1.1k tok/s            |
+| Aggregated throughput      | ~460 tok/s           | ~464 tok/s              | ~1.1k tok/s            |
 
 The per-request context number is the one I did not expect: the smarter model gave me less context. The fix was not a smarter model. It was an architecture whose cache footprint and expert placement fit the card.
 
@@ -106,11 +110,11 @@ That is the triangle from my June post, promoted rather than solved: dense held 
 
 4. Cite benchmark versions. The same model scores 20.1 on one index version and 13 on the next; vendor tables are self-reported. Measure on your own card.
 
-5. Keep a fallback. Qwen3.8-27B stays on the shelf for factual recall, and a cloud model sits behind LiteLLM for overflow. Zero lock-in cuts both ways.
+5. Keep a fallback. A cloud model sits behind LiteLLM for a fallabck. Zero lock-in cuts both ways.
 
 ## Where this goes next
 
-The obvious next experiment is the one my idle-power policy forbids: batch the box. Measure watts-per-token at 8 and 32 concurrent. If the numbers hold, one 5090 stops being "one GPU at a time" and starts being a small server.
+The obvious next experiment is the one my idle-power policy forbids: batch the box. Measure watts-per-token at 8 and 24 concurrent. If the numbers hold, one 5090 stops being "one GPU at a time" and starts being a small server.
 
 Two migrations in under a month did more for my judgment than any benchmark table. Dense to MoE, legacy engines to edge-native ones — every assumption I carried in got rewritten by a number on my own card. Whatever I pick today will be stale within months. So: decide fast, re-measure faster. The habit that survives is an open mind — no bias toward the architecture, the engine, or last month's leaderboard.
 
