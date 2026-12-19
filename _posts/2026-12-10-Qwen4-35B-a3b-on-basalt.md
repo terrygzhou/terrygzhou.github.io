@@ -93,7 +93,7 @@ Honest caveats, because AA publishes them too. Qwen4 is "notably slow per task a
 | Native context             | 262k                 | 1M                      | 1M                     |
 | Served context per request | 128k                 | 64k                     | 512k                   |
 | KV pool                    | ~250k                | ~215k ceiling (FP8)     | 2.1M shared            |
-| Concurrent requests        | 4                    | 4-6                     | 24                     |
+| Concurrent requests        | 4                    | 4-6                     | 12                     |
 | Aggregated throughput      | ~460 tok/s           | ~464 tok/s              | ~1.1k tok/s            |
 
 The per-request context number is the one I did not expect: the smarter model gave me less context. The fix was not a smarter model. It was an architecture whose cache footprint and expert placement fit the card.

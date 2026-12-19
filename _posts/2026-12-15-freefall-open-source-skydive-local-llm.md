@@ -69,7 +69,7 @@ Costco AU wants a member at checkout. The agent walked the product page, drove t
 
 If you want the agent to log in on your behalf, there are three paths, in order of sanity:
 
-- **Safari autofill.** Freefall drives the real Safari, so if the password is saved in Safari or the Keychain, just prompt: "click sign in, let Safari autofill, then proceed." The agent never needs to know the credential. This is the one-time membership sign-in formalised — and the reason repeat runs can sail through on the existing session.
+- **Safari autofill.** Freefall drives the real Safari, so if the password is saved in the Keychain, just prompt: "click sign in, let Safari autofill with your bio-verification, then proceed." The agent never needs to know the credential. This is the one-time membership sign-in formalised — and the reason repeat runs can sail through on the existing session.
 - **Let the agent type it.** The executor genuinely supports password fields — it types into secure fields via `ax-insert`, and its test suite covers it — it just never reads the value back. The safety gate detects password fields aggressively, so you get a countdown ("entering a password — Now/Cancel") you can confirm. Two catches: the errand prompt must stop saying "never type credentials", and wherever the password lives — prompt text, agent memory, JSONL log — it is plaintext on disk.
 - **Turn the gate off for passwords.** Settings > Safety, untick "Ask before sending, deleting, paying or entering a password". Removes the confirmation; does nothing about the plaintext problem.
 
