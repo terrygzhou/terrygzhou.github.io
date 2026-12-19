@@ -70,6 +70,8 @@ Three things decide whether it fits a 32 GB card:
 - 3B active parameters keep decode cheap.
 - The experts are the part that does not fit in VRAM — and that is exactly what the serving engine can tier into system RAM.
 
+![Grafana dashboard: qwen4-35b-a3b inference engine on Basalt — ~1k tok/s generation throughput, 8 requests in flight, 33% slot occupancy, 60% draft accept rate, 95% GPU utilization](/assets/2026-12-10-Qwen4-35B-a3b-on-basalt/basalt-qwen4-35b-a3b.png)
+
 That last point is the whole trick of Basalt: NVFP4 expert packs, tiered experts with per-card profiles, and since v0.7.0 a vLLM-lineage continuous-batching scheduler admitting up to 64 requests. Its speculative drafters produce bitwise-identical output to plain decoding.
 
 My stack: a basalt-qwen4 container on port 8082 behind LiteLLM — int8 KV, 512k per-request cap, 24 slots, 8 GiB resident budget for RAM-tiered experts — on kaushikvira's NVFP4 pack (521 tok/s single-stream, re-benchmarked December 5).
@@ -80,9 +82,11 @@ After the December 6 cutover I measured: a 2.1M-token shared pool, up to 24 conc
 
 The draft model changed too. Basalt's default drafter is MTP; on December 16 I swapped it for dflash2, which the current converter packs as Q8_0 rather than the raw BF16 build, keeping the on-device drafter at ~358 MiB. Decode is where it paid: single-stream rose from 314-431 tok/s to 495-504 tok/s context-matched (+22-35%), and the best run I have logged on this card is 504.2 tok/s. Quality held flat — draft acceptance 64-67% and mean draft length 2.4-2.5, indistinguishable from the MTP era — and the RAM-tiered experts never moved. It was the cheapest lever in this post: one file swap, with a rollback in seconds.
 
-![Grafana dashboard: qwen4-35b-a3b inference engine on Basalt — ~1k tok/s generation throughput, 8 requests in flight, 33% slot occupancy, 60% draft accept rate, 95% GPU utilization](/assets/2026-12-10-Qwen4-35B-a3b-on-basalt/basalt-qwen4-35b-a3b.png)
+![Grafana dashboard: qwen4-35b-a3b inference engine on Basalt after the dflash2 switch — 1.3k tok/s generation throughput, 542.4 tok/s peak decode, 76.6% draft accept rate, 37.5% slot occupancy, GPU at 100% and 503 W](/assets/2026-12-10-Qwen4-35B-a3b-on-basalt/basalt-qwen4-dflash2-grafana.png)
 
 Intelligence, sourced. Artificial Analysis scores Qwen4-35B-A3B at 25 on their Intelligence Index — the top score among open-weights models under 150B — against 13 and 11 for AA's hosted Inkling endpoints. Index versions drift: TML's launch table put Inkling 2 Mini and Qwen3.8-27B both at 20.1 on v5.0. The cleanest progression is DeepSWE: 42.2 → 48.2 → 61.8 across the three models.
+
+
 
 Honest caveats, because AA publishes them too. Qwen4 is "notably slow per task and very verbose." Experts-in-RAM decode is bandwidth-bound. Basalt is 0.x software with one maintainer writing most commits. And my idle-power policy blunts the batching gains — the 24 slots are headroom for fan-out, not daily load.
 
