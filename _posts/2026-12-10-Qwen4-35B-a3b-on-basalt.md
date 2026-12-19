@@ -82,7 +82,7 @@ After the December 6 cutover I measured: a 2.1M-token shared pool, up to 24 conc
 
 The draft model changed too. Basalt's default drafter is MTP; on December 16 I swapped it for dflash2, which the current converter packs as Q8_0 rather than the raw BF16 build, keeping the on-device drafter at ~358 MiB. Decode is where it paid: single-stream rose from 314-431 tok/s to 495-504 tok/s context-matched (+22-35%), and the best run I have logged on this card is 504.2 tok/s. Quality held flat — draft acceptance 64-67% and mean draft length 2.4-2.5, indistinguishable from the MTP era — and the RAM-tiered experts never moved. It was the cheapest lever in this post: one file swap, with a rollback in seconds.
 
-![Grafana dashboard: qwen4-35b-a3b inference engine on Basalt after the dflash2 switch — 1.3k tok/s generation throughput, 542.4 tok/s peak decode, 76.6% draft accept rate, 37.5% slot occupancy, GPU at 100% and 503 W](/assets/2026-12-10-Qwen4-35B-a3b-on-basalt/basalt-qwen4-dflash2-grafana.png)
+![Grafana dashboard: qwen4-35b-a3b inference engine on Basalt after the dflash2 switch — 1.7k tok/s generation throughput, 561.1 tok/s peak decode, 86.0% draft accept rate, 50% slot occupancy, GPU at 100% and 524 W](/assets/2026-12-10-Qwen4-35B-a3b-on-basalt/basalt-qwen4-dflash2-grafana.png)
 
 Intelligence, sourced. Artificial Analysis scores Qwen4-35B-A3B at 25 on their Intelligence Index — the top score among open-weights models under 150B — against 13 and 11 for AA's hosted Inkling endpoints. Index versions drift: TML's launch table put Inkling 2 Mini and Qwen3.8-27B both at 20.1 on v5.0. The cleanest progression is DeepSWE: 42.2 → 48.2 → 61.8 across the three models.
 
@@ -98,7 +98,7 @@ Honest caveats, because AA publishes them too. Qwen4 is "notably slow per task a
 | Served context per request | 128k                 | 64k                     | 512k                   |
 | KV pool                    | ~250k                | ~215k ceiling (FP8)     | 2.1M shared            |
 | Concurrent requests        | 4                    | 4-6                     | 12                     |
-| Aggregated throughput      | ~460 tok/s           | ~464 tok/s              | ~1.3k tok/s            |
+| Aggregated throughput      | ~460 tok/s           | ~464 tok/s              | ~1.7k tok/s            |
 
 The per-request context number is the one I did not expect: the smarter model gave me less context. The fix was not a smarter model. It was an architecture whose cache footprint and expert placement fit the card.
 
