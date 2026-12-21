@@ -1,6 +1,6 @@
 {
     "site": "terrygzhou.github.io",
-    "generated_at": "2026-12-21T13:15:01+00:00",
+    "generated_at": "2026-12-21T14:15:01+00:00",
     "views": {
         "agent-workflow-pattern-practice": 15,
         "agentops-per-tenant-agent-ops-boundary": 10,
@@ -13,7 +13,7 @@
         "digital-twin-that-scales": 81,
         "executable-enterprise-architecture": 27,
         "eywalink-agent-memory-stack": 31,
-        "freefall-open-source-skydive-local-llm": 70,
+        "freefall-open-source-skydive-local-llm": 71,
         "from-a-security-incident-to-reconsidering-enterprise-agent-boundaries": 48,
         "from-an-oom-incident-to-assess-agentic-system-resilience": 1,
         "from-one-agent-to-a-company-of-agents": 87,
