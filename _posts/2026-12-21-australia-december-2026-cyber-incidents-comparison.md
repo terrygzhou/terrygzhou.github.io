@@ -15,6 +15,14 @@ source: "2026-12-21-australia-december-2026-cyber-incidents-report"
 
 # Cyber breaches — December 2026 (32 incidents)
 
+<style>
+/* Right-align table text: overrides the Architect theme's td { text-align: center }. */
+.post-content table th,
+.post-content table td {
+  text-align: right;
+}
+</style>
+
 December was a bad month. Woolworths, Australia Post, Bunnings, hospitals, a bank, a university, NAB — 32 incidents in total, and most of them still being explained weeks later.
 
 The table below lines them up. For each one: what happened, how access happened if anyone actually said, and what was exposed. Where a victim never disclosed the entry vector, it stays Unknown. Attacker claims are marked as attacker claims. No guessing to fill the gaps.
@@ -22,7 +30,7 @@ The table below lines them up. For each one: what happened, how access happened 
 **C** means the victim, a regulator, or ASX confirmed it. **A** is an attacker claim only. **U** means no primary notice turned up. The **Why** column only states a vector someone disclosed. Unknown means they didn't — I haven't inferred one from a leak site or from similar incidents. **When** is the access, detection, or disclosure date that was actually published, and says which one it is.
 
 | # | Organisation | When | What the attack is | Impacts |
-| --- | --- | --- | --- | --- |
+| ---: | ---: | ---: | ---: | ---: |
 | 1 | Woolworths Group (BIG W, Milkrun, Everyday Rewards) | 4 Dec 2026 (second activity 8 Dec) | C — Unauthorised database access; second unauthorised activity 8 Dec | ~14m customers: name, DOB, address, email. No card/bank/password data. Online shopping and Everyday Rewards shut down; stores stayed open. Unclear if 2nd event was fresh intrusion or fallout from 1st; ASD/NO-CS/ACSC engaged, OAIC notified |
 | 2 | Australia Post | Discovered 4 Dec 2026; announced 8 Dec | C — Unauthorised access / data breach | ~5m customers (name, address, email, phone, delivery notes) and ~335k staff incl. salary and superannuation. No banking/card/ID docs |
 | 3 | Bunnings (Wesfarmers) | Identified 9 Dec 2026; notice 10 Dec | C — System vulnerability exploited | ~70k customers/suppliers: name, email, phone, address, orders. No passwords, DOB, cards or transactions |
