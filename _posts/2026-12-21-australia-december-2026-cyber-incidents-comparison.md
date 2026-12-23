@@ -25,9 +25,7 @@ source: "2026-12-21-australia-december-2026-cyber-incidents-report"
 
 December was a bad month. Woolworths, Australia Post, Bunnings, hospitals, a bank, a university, NAB — 32 incidents in total, and most of them still being explained weeks later.
 
-The table below lines them up. For each one: what happened, how access happened if anyone actually said, and what was exposed. Where a victim never disclosed the entry vector, it stays Unknown. Attacker claims are marked as attacker claims. No guessing to fill the gaps.
-
-**C** means the victim, a regulator, or ASX confirmed it. **A** is an attacker claim only. **U** means no primary notice turned up. The **Why** column only states a vector someone disclosed. Unknown means they didn't — I haven't inferred one from a leak site or from similar incidents. **When** is the access, detection, or disclosure date that was actually published, and says which one it is.
+The table below lines them up. **C** means the victim, a regulator, or ASX confirmed it. **A** is an attacker claim only. **U** means no primary notice turned up. 
 
 | # | Organisation | When | What the attack is | Impacts |
 | ---: | ---: | ---: | ---: | ---: |
@@ -115,7 +113,7 @@ The table below lines them up. For each one: what happened, how access happened 
 - Staff reporting channel with no blame; detection in several cases came from the affected organisation noticing early (Regis "almost immediately").
 
 ## References
-Numbered to match the table rows. URLs reproduced verbatim from 2026-12-21-australia-december-2026-cyber-incidents-report; no URLs added that were not in the source report or the 2026-12-23 research update below.
+Numbered to match the table rows. 
 
 - **1. Woolworths Group** — https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html · https://www.abc.net.au/news/2026-12-08/woolworths-shuts-down-website-over-cyber-incident/107475488 · https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078
 - **2. Australia Post** — https://www.sbs.com.au/news/article/australia-post-cyber-attack-data-breach-what-to-know/z1y3j1qj8 · https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526
