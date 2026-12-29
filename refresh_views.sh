@@ -11,7 +11,7 @@
 # public blog repo.
 set -euo pipefail
 
-BLOG=/home/terry/projects/terrygzhou.github.io
+BLOG="/home/terry/workspace/Obsidian Vault/Blog"
 MCOMPOSE_DIR=/home/terry/projects/matomo-src
 OUT="$BLOG/assets/views-data.json"
 
