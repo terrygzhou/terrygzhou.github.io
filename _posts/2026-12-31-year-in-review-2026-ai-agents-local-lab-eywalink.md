@@ -51,7 +51,7 @@ EyWALink started as a forward-deployed engineering practice — small teams sent
 
 Products that came out of that loop include the business idea maker, Loop Factory, digital-twins and Mission Control. None of it is slideware. Each product was tried on a live project and then reused on the next one.
 
-This year, EyWALink delivered 30+ projects for five main clients: BYD-gloryEV, HappyGrandma, EmfineStudio, Keyva and JMC real estate — covering car dealerships, aged-care communities, jewellery sales, manufacturing and property management. Along the way I published white papers and case studies from those projects, including the failures, not just the polished vendor stories. The working records — ArcKit solution designs, deployment guides and case studies — are kept in the digital-twins knowledge base and my Obsidian vault.
+This year, EyWALink delivered 30+ projects for five main clients: BYD-gloryEV, HappyGrandma, EmfineStudio, Keyva and JMC real estate — covering car dealerships, aged-care communities, jewellery sales, manufacturing and property management. Along the way I published white papers and case studies from those projects, including the failures, not just the polished vendor stories. The working records — ArcKit solution designs, deployment guides and case studies — are kept in the digital-twins knowledge base and my private notes.
 
 ## 4. Publishing: building a community, not just a blog
 
