@@ -22,11 +22,9 @@ permalink: /2026-12-31/year-in-review-2026-ai-agents-local-lab-eywalink
 
 ## 1. March 2026: the world changed
 
-No single model launch explains it. New AI models started improving quickly, one after another, and the OpenClaw buzz pushed agents into everyday use — agents that can use tools, ask other agents for help, remember what they learned, and finish multi-step tasks without someone checking on them every minute.
+New AI models started improving quickly, one after another, and the OpenClaw buzz pushed agents into everyday use — agents that can use tools, ask other agents for help, remember what they learned, and finish multi-step tasks without someone checking on them every minute.
 
-My writing followed the same shift. In June I wrote about the "impossible triangle" for large language models — speed, cost and intelligence seemed to trade off against each other. Later posts covered agent workflows, managing teams of agents, watching how agents performed, and, in September, moving from one agent to a whole company of agents. The big question changed from "Which model is the smartest?" to "What kind of system makes agents reliable, affordable and easy to manage?"
-
-Everything below sits inside that question.
+My writing followed the same shift. In June I wrote about the "impossible triangle" for large language models — speed, cost and intelligence seemed to trade off against each other. Later posts covered agent workflows, managing teams of agents, watching how agents performed, and, in September, moving from one agent to a whole company of agents. The big question changed from "Which model is the smartest?" to "What kind of system makes agents reliable, affordable and easy to manage?" 
 
 ## 2. The local lab: from subscriptions to ownership
 
@@ -59,9 +57,9 @@ Around 30 posts went out on [terrygzhou.github.io](https://terrygzhou.github.io/
 
 The number of drafts is a fair measure of the work behind the published posts. My vault holds many more drafts on running AI software, agent experience, safety checks and enterprise architecture. Some will be published in 2027. Some will be replaced by better versions. That is a good outcome too.
 
-## 5. My day job: a large corporate AI transformation
+## 5. Two ways loop: a large corporate AI transformation
 
-The same ideas fed back into my current role, leading architecture for Australia Post's AI transformation — technology strategy and enterprise architecture design. EyWALink products were tested and used there too, including the TOGAF-ADM, agentic-EA and IT4IT ArcKit plugins. That two-way loop matters. Client work tests the lab's ideas. The lab gives the day job a practical, hands-on view instead of a vendor's brochure.
+The same ideas fed back into my current role, leading architecture for Australia Post's AI transformation — technology strategy and enterprise architecture design. EyWALink products were tested and used there too, including the TOGAF-ADM, agentic-EA, OpenGroup-Agile and IT4IT ArcKit plugins. That two-way loop matters. Client work tests the lab's ideas. The lab gives the day job a practical, hands-on view instead of a vendor's brochure.
 
 ## What I would tell myself in January
 
